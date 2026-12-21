@@ -20,6 +20,12 @@ PeepSticker 面向喜欢记录和分享日常生活的宝妈与养宠人士，�
 
 ## 目标成图参考
 
+**程序化模板验证**：[统一技术可行性报告](./.spec/RENDERING_VALIDATION.md) · [Demo 01–03 离线预览](./demos/index.html)。直接用浏览器打开预览页，切换棋盘格查看脸部留白和前景遮挡，支持导出 SVG 与 PNG。星空场景需要 WebGL 2。成图：[捧脸](./demos/demo01.png) · [好事发生](./demos/demo02.png) · [摘星记](./demos/demo03.png)。
+
+**Demo 04 · 秋日暖绒**：[查看 1800 × 3200 成图](./demo04/autumn.png)。进入 `demo04` 后运行 `npm ci`、`npm run build`，用浏览器打开生成的 `PeepSticker.html`，无需启动服务器。点击画面放大、拖动查看细节，切换「显示绒毛」对比材质。保存始终导出当前材质的整张壁纸。实时渲染需要 WebGL 2，不支持时读取同目录的 `autumn.png`。
+
+帽子、星星和袖口使用 Three.js 自定义曲面与 GLSL 实例化绒毛；森林、落叶、手部和脸部留白由 Canvas 2D 分层绘制。参考照片不参与渲染。
+
 | 实景毛绒氛围壁纸（单人） | 黑底软萌贴纸壁纸（多格分镜） | 淡彩四宫格手绘壁纸（多格分镜） |
 | :---: | :---: | :---: |
 | <img src="./4cda8cf2314d9e1df6aa67d1c8806d23.jpg" width="220" alt="实景毛绒氛围壁纸" /> | <img src="./ddecc9d05be25e9bb851d087a83fcc9f.jpg" width="220" alt="黑底软萌贴纸壁纸" /> | <img src="./1b655aebe0bc8d50859494a95d3d835a.jpg" width="220" alt="淡彩四宫格手绘壁纸" /> |

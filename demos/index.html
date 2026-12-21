@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PeepSticker · 模板打样</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#f8f4eb; color:#422a1a; font:16px/1.6 "Microsoft YaHei",sans-serif }
+  main { min-height:100svh; padding:4vh 5vw; display:flex; gap:5vw; align-items:center; justify-content:center }
+  figure { display:grid; place-items:center; margin:0; width:min(54vw,740px) }
+  canvas { display:block; max-height:92vh; max-width:100%; box-shadow:0 14px 36px #62260024 }
+  aside { width:min(33vw,340px) }
+  h1 { margin:0; font:600 36px/1.5 "KaiTi",serif }
+  p { margin:5px 0 25px; font-size:14px; color:#725642 }
+  a { text-decoration:none; color:inherit; border-bottom:1px solid #dacbbc; padding:12px 0; display:block }
+  a:hover, a[aria-current] { color:#883a0a; border-color:#883a0a }
+  a[aria-current] { font-weight:bold }
+  label { display:flex; align-items:center; gap:8px; margin:23px 0; cursor:pointer }
+  input { width:18px; height:18px; margin:0; accent-color:#883a0a }
+  button { border:0; border-radius:6px; font:inherit; background:#82370b; color:white; cursor:pointer; padding:12px 0; flex:1 }
+  button:hover { background:#632807 }
+  button:disabled { cursor:wait; opacity:.6 }
+  footer { display:flex; gap:8px }
+  :focus-visible { outline:3px solid #b25210; outline-offset:3px }
+  @media(max-width:760px) {
+    main { padding:16px; flex-direction:column; gap:18px }
+    figure, aside { width:min(100%,420px) }
+    canvas { max-height:58svh }
+    h1 { font-size:24px }
+    p { margin:0 0 8px }
+    nav { display:flex; gap:12px; font-size:14px; flex-wrap:wrap }
+    a { padding:6px 0 }
+    label { margin:14px 0 }
+  }
+</style>
+<main>
+  <figure><canvas aria-label="可填脸插画预览"></canvas></figure>
+  <aside>
+    <h1>小满的故事</h1>
+    <p role="status">正在绘制…</p>
+    <nav aria-label="选择样张">
+      <a href="#01">01　捧脸</a>
+      <a href="#02">02　好事发生</a>
+      <a href="#03">03　摘星记</a>
+    </nav>
+    <label><input type="checkbox">用棋盘格检查留白与遮挡</label>
+    <footer><button disabled>保存 PNG</button><button disabled>保存 SVG</button></footer>
+  </aside>
+</main>
+<script src="character.js"></script>
+<script src="day.js"></script>
+<script src="night.js"></script>
+<script src="preview.js"></script>
+</html>
