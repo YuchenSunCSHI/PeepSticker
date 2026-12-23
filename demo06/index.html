@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海边来信 · PeepSticker</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#f8f4eb; color:#482f25; font:15px/1.6 "Microsoft YaHei",sans-serif }
+  main { margin:auto; max-width:860px; padding:16px 12px }
+  header, footer, label, .tools { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+  header, footer { justify-content:space-between }
+  h1 { margin:0; font:600 27px/1.4 KaiTi,serif }
+  button,input,select { color:inherit; font:inherit; border:1px solid #bca997; border-radius:5px; padding:7px 10px; background:#fffaf1 }
+  button,select { cursor:pointer }
+  button:hover { border-color:#843f1b; color:#843f1b }
+  button[aria-pressed=true],.primary { background:#82370b; color:white; border-color:#82370b }
+  button:disabled { opacity:.55; cursor:wait }
+  :focus-visible { outline:3px solid #b25210; outline-offset:3px }
+  input { width:6em }
+  section { margin:14px auto 18px; width:min(100%, max(330px, (100svh - 173px) * .6)) }
+  canvas { display:block; width:100%; height:auto; cursor:zoom-in; box-shadow:0 6px 17px #6326081c }
+  .zoom { width:100% }
+  .zoom canvas { cursor:zoom-out }
+  footer { border-top:1px solid #dbccbd; padding-top:12px }
+  p { margin:0; color:#70503b; font-size:14px }
+  @media(max-width:650px) {
+    h1 { font-size:23px }
+    label,.tools { gap:6px }
+    button,input,select { font-size:14px; padding:7px 8px }
+    section { width:min(100%, max(295px, (100svh - 243px) * .6)) }
+  }
+</style>
+<main>
+  <header>
+    <h1>海边来信</h1>
+    <div class="tools">
+      <label>主题<select id="theme">
+        <option value="">原版</option><option value="christmas">圣诞版</option>
+      </select></label>
+      <label>角标<input id="title" maxlength="4" aria-label="角标文字，最多四个字"></label>
+      <label>脸槽<select id="slot">
+        <option value="">原色</option><option value="all">全部检查</option>
+        <option value="write">写信</option><option value="fly">乘风</option>
+        <option value="swim">渡海</option><option value="read">收信</option>
+      </select></label>
+      <button id="zoom" aria-pressed="false">放大细节</button>
+    </div>
+  </header>
+  <section>
+    <canvas data-demo="06" width="1280" height="2132" aria-label="小鼠写信，小鸭乘纸飞机、游过海浪送信，小鼠把信抱在怀里"></canvas>
+  </section>
+  <footer>
+    <p role="status">正在绘制…</p>
+    <div class="tools">
+      <button id="json" disabled>保存工程 JSON</button>
+      <button id="svg" disabled>保存分层 SVG</button>
+      <button id="png" class="primary" disabled>保存 PNG</button>
+    </div>
+  </footer>
+</main>
+<script src="../demo05/shapes.js"></script>
+<script src="christmas.js"></script>
+<script src="scene.js"></script>
+<script src="../demo05/render.js"></script>
+<script>
+  const theme = document.querySelector('#theme');
+  function readTheme() {
+    theme.value = location.hash === '#christmas' ? 'christmas' : '';
+    const winter = !!theme.value;
+    const name = winter ? '圣诞来信' : '海边来信';
+    document.title = `${name} · PeepSticker`;
+    document.querySelector('h1').textContent = name;
+    document.querySelector('option[value="fly"]').textContent = winter ? '雪橇' : '乘风';
+    document.querySelector('option[value="swim"]').textContent = winter ? '踏雪' : '渡海';
+    const art = document.querySelector('canvas');
+    art.dataset.demo = winter ? '06-christmas' : '06';
+    art.setAttribute('aria-label', winter
+      ? '小鼠写下圣诞心愿，小鸭乘雪橇、穿过雪地送信，小鼠拆开圣诞卡'
+      : '小鼠写信，小鸭乘纸飞机、游过海浪送信，小鼠把信抱在怀里');
+  }
+  readTheme();
+  theme.onchange = () => { location.hash = theme.value; };
+  window.addEventListener('hashchange', () => {
+    readTheme();
+    const next = makePostcard(theme.value);
+    replacePostcard(next);
+  });
+</script>
+<script src="../demo05/preview.js"></script>
+</html>

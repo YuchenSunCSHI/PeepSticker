@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Demos 01–03 use browser-native SVG, Canvas 2D and a WebGL 2 background for the night scene. Demo 04 uses a standalone web page, Three.js and GLSL. The application stack is undecided.
+The planned MVP stores editable objects in a JSON scene graph. SVG composes static layers, Canvas 2D supplies textures and PNG export, and WebGL is optional for specialized effects. The application framework is undecided.
 
 ## Users
 
@@ -16,13 +16,17 @@ Parents and pet owners making personal story stickers and lock-screen wallpapers
 
 ## Product Purpose
 
-Create a story template with an intentionally blank face opening. Validate the template on its own before integrating real photographs.
+Turn a few keywords into a layered sticker or wallpaper with blank face openings. Choose a single subject, a pair or a four-panel layout by intent, not just headcount. Validate the template on its own before integrating real photographs.
 
 ## Capabilities and Constraints
 
-Demo 04 tests code-only rendering of a golden autumn wallpaper, particularly the plush hood at close range. Provide a zoomable preview and a PNG. Do not use generated or embedded source photographs for the scene.
+Keep text, decorations, characters and face slots independently addressable. Reserve the top 25–35% of lock-screen layouts for the clock. Basic static templates must not require WebGL or an image-generation service.
+
+Demo 04 is a specialized Three.js and GLSL study of a golden autumn wallpaper, particularly the plush hood at close range. Provide a zoomable preview and a PNG. Do not use generated or embedded source photographs for the scene.
 
 ## Evidence on Hand
+
+[First-stage scope and rendering decisions](./.spec/MVP_DECISIONS.md)
 
 [Code rendering feasibility report](./.spec/RENDERING_VALIDATION.md)
 

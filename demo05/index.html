@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四格贴纸对照 · PeepSticker</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; color:#482f25; background:#f8f4eb; font:15px/1.6 "Microsoft YaHei", sans-serif }
+  main { margin:auto; max-width:1560px; padding:20px 3vw 32px }
+  header, .tools, footer, label, section { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+  header, footer { justify-content:space-between }
+  h1 { margin:0; font:600 27px/1.4 KaiTi,serif }
+  button,input,select { color:inherit; font:inherit; border:1px solid #bca997; border-radius:5px; padding:6px 12px; background:#fffaf1 }
+  button,select { cursor:pointer }
+  button:hover { border-color:#843f1b; color:#843f1b }
+  button[aria-pressed=true],.primary { background:#82370b; border-color:#82370b; color:white }
+  button:disabled { opacity:.55; cursor:wait }
+  :focus-visible { outline:3px solid #b25210; outline-offset:3px }
+  section { gap:2vw; justify-content:center; margin:12px auto 20px; flex-wrap:nowrap; align-items:flex-start }
+  figure { margin:0; width:min(46vw,calc((100svh - 207px) * .6)); min-width:min(38vw,260px) }
+  figcaption { color:#704838; font-size:14px; text-align:center; margin-bottom:6px }
+  img, canvas { display:block; width:100%; height:auto; cursor:zoom-in; box-shadow:0 6px 17px #6326081c }
+  .zoom figure { width:min(46vw,710px) }
+  .zoom img,.zoom canvas { cursor:zoom-out }
+  label { gap:7px }
+  input { width:7em }
+  footer { border-top:1px solid #dbccbd; padding-top:14px }
+  p { margin:0; color:#70503b; font-size:14px }
+  #error { color:#98220f }
+  @media(max-width:800px) {
+    main { padding:12px }
+    h1 { font-size:23px }
+    header,.tools,footer { gap:8px }
+    section { gap:8px; margin:10px 0 15px }
+    figure { min-width:0; width:calc(50% - 4px) }
+    .zoom { flex-wrap:wrap }
+    .zoom figure,figure:only-child { width:100% }
+    button,input,select { font-size:14px; padding:7px 9px }
+  }
+</style>
+<main>
+  <header>
+    <h1>四格贴纸对照</h1>
+    <div class="tools">
+      <label>角标<input id="title" maxlength="4" aria-label="角标文字，最多四个字"></label>
+      <label>脸槽<select id="slot">
+        <option value="">原色</option><option value="all">全部检查</option>
+        <option value="pearl">贝壳</option><option value="beret">海鸟</option>
+        <option value="cupid">小爱神</option><option value="garland">花冠</option>
+      </select></label>
+      <button id="zoom" aria-pressed="false">放大细节</button>
+    </div>
+  </header>
+  <p role="alert" id="error"></p>
+  <section>
+    <figure id="original">
+      <figcaption>参考原图</figcaption>
+      <img alt="用户提供的四格空白模板" width="1280" height="2132">
+    </figure>
+    <figure>
+      <figcaption>代码重绘</figcaption>
+      <canvas data-demo="05" width="1280" height="2132" aria-label="分层贴纸模板"></canvas>
+    </figure>
+  </section>
+  <footer>
+    <p role="status">正在绘制…</p>
+    <div class="tools">
+      <button id="json" disabled>保存工程 JSON</button>
+      <button id="svg" disabled>保存分层 SVG</button>
+      <button id="png" class="primary" disabled>保存 PNG</button>
+    </div>
+  </footer>
+</main>
+<script src="shapes.js"></script>
+<script src="scene.js"></script>
+<script src="render.js"></script>
+<script src="preview.js"></script>
+</html>
