@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圣诞来信 · 布艺版 · PeepSticker Demo 07</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#f8f4eb; color:#482f25; font:15px/1.6 "Microsoft YaHei",sans-serif }
+  main { margin:auto; max-width:860px; padding:16px }
+  header,nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  header { justify-content:space-between }
+  h1 { margin:0; font:600 27px/1.4 KaiTi,serif }
+  a { color:#82370b; text-underline-offset:4px }
+  button { font:inherit; color:white; background:#82370b; border:none; border-radius:5px; padding:8px 12px; cursor:pointer }
+  button:hover { background:#632807 }
+  button:disabled { opacity:.65; cursor:wait }
+  :focus-visible { outline:3px solid #b25210; outline-offset:3px }
+  figure { width:min(100%,max(300px,(100svh - 145px) * .6)); margin:18px auto 0 }
+  img,canvas { display:block; width:100%; height:auto; box-shadow:0 6px 17px #6326081c }
+  p { margin:12px 0 0; text-align:center; color:#70503b; font-size:14px }
+</style>
+<main>
+  <header>
+    <h1>圣诞来信 · 布艺版</h1>
+    <nav aria-label="作品操作">
+      <a href="compare.jpg">对比彩铅版</a>
+      <a href="winter.png">打开原图</a>
+      <button>重新渲染</button>
+    </nav>
+  </header>
+  <figure>
+    <img src="winter.png" width="1280" height="2132" alt="小鼠和小鸭的圣诞来信，毛绒与针织布艺四格壁纸">
+  </figure>
+  <p role="status">存档图 · 1280 × 2132</p>
+</main>
+<script src="../demo05/shapes.js"></script>
+<script src="../demo06/christmas.js"></script>
+<script src="../demo06/scene.js"></script>
+<script src="study.js"></script>
+<script>
+  const button = document.querySelector('button');
+  const note = document.querySelector('[role="status"]');
+  const figure = document.querySelector('figure');
+  const archive = figure.firstElementChild;
+  button.onclick = async () => {
+    if (figure.firstElementChild !== archive) {
+      figure.replaceChildren(archive);
+      note.textContent = '存档图 · 1280 × 2132';
+      button.textContent = '重新渲染';
+      return;
+    }
+    if (!document.createElement('canvas').getContext('webgl2')) {
+      note.textContent = 'WebGL 2 不可用，仍显示存档图。';
+      return;
+    }
+    button.disabled = true;
+    note.textContent = '正在绘制布料和绒毛…';
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    try {
+      const result = await sew(makePostcard('christmas'));
+      result.setAttribute('aria-label', archive.alt);
+      figure.replaceChildren(result);
+      note.textContent = 'WebGL 2 重绘 · 1280 × 2132';
+      button.textContent = '查看存档';
+    } catch (error) {
+      note.textContent = `重绘失败，仍显示存档图：${error.message}`;
+    } finally {
+      button.disabled = false;
+    }
+  };
+</script>
+</html>

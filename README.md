@@ -19,7 +19,9 @@ PeepSticker 面向喜欢记录和分享日常生活的家庭与养宠人士。�
 
 ## Demo 与效果图
 
-[查看 Demo 01–06 全部 7 张原图及验证记录](./.spec/RENDERING_VALIDATION.md#效果图存档)
+[查看 Demo 01–07 全部 8 张原图及验证记录](./.spec/RENDERING_VALIDATION.md#效果图存档)
+
+**Demo 07 · 圣诞来信布艺版**：[预览与重绘](./demo07/index.html) · [1280 × 2132 存档图](./demo07/winter.png) · [彩铅与布艺对比](./demo07/compare.jpg)。沿用 Demo 06 的圣诞场景和脸槽，使用 Canvas 2D 与 WebGL 2 绘制绒毛、针织和金属。直接打开页面即可查看存档，只有「重新渲染」需要 WebGL 2。
 
 **Demo 06 · 海边来信**：[四格预览与导出](./demo06/index.html) · [1280 × 2132 空白模板](./demo06/demo06.png)。小鼠写信，小鸭乘纸飞机、渡海送信，最后小鼠把信抱在怀里。[原创场景](./demo06/scene.js)与 Demo 05 共用彩铅渲染器和导出工具，两套动物头套各有两次出场，四个脸槽可以分别检查。
 
@@ -52,12 +54,13 @@ PeepSticker/
 ├── .spec/
 │   ├── MVP_DECISIONS.md                                      # 当前范围与技术决策
 │   ├── MVP_TODO.md                                           # 当前执行清单与历史规划
-│   ├── RENDERING_VALIDATION.md                               # Demo 01–06 验证报告与效果图索引
+│   ├── RENDERING_VALIDATION.md                               # Demo 01–07 验证报告与效果图索引
 │   └── PRD_v1.2.md                                           # 原始需求与历史数据契约
 ├── demos/                                                    # Demo 01–03 与原尺寸 PNG
 ├── demo04/                                                   # 秋日暖绒
 ├── demo05/                                                   # 四格复刻与共用彩铅渲染器
 ├── demo06/                                                   # 海边来信与圣诞改编
+├── demo07/                                                   # 圣诞来信布艺版与材质对比
 ├── 1b655aebe0bc8d50859494a95d3d835a.jpg                       # 参考图：四宫格手绘壁纸
 ├── 4cda8cf2314d9e1df6aa67d1c8806d23.jpg                       # 参考图：实景毛绒单人壁纸
 ├── ddecc9d05be25e9bb851d087a83fcc9f.jpg                       # 参考图：黑底星空分镜壁纸
@@ -68,4 +71,4 @@ PeepSticker/
 
 ## 当前进度
 
-Demo 01–04 已验证分层绘制与导出，Demo 05 完成四角色复刻，Demo 06 验证了原创四格与保留脸槽的主题切换。关键词自动编排和跨版式编辑仍待验证，详见[执行清单](./.spec/MVP_TODO.md)。[PRD v1.2](./.spec/PRD_v1.2.md) 保留供追溯。
+Demo 01–04 已验证分层绘制与导出，Demo 05 完成四角色复刻，Demo 06 验证了原创四格与保留脸槽的主题切换，Demo 07 用同一圣诞场景验证了材质切换。关键词自动编排和跨版式编辑仍待验证，详见[执行清单](./.spec/MVP_TODO.md)。[PRD v1.2](./.spec/PRD_v1.2.md) 保留供追溯。
